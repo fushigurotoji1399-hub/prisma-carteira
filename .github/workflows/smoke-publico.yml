@@ -24,3 +24,9 @@ jobs:
           cache-dependency-path: prototipo/package-lock.json
       - run: npm ci
       - run: npm run smoke:ui -- https://prisma-carteira.vercel.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captura-interface-publica
+          path: prototipo/_ui-smoke.png
+          if-no-files-found: warn
