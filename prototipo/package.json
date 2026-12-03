@@ -14,7 +14,7 @@
     "test:postgres": "node --env-file-if-exists=.env.local --test test/postgres.test.js",
     "smoke:live": "node scripts/smoke-live.mjs",
     "smoke:ui": "node scripts/ui-smoke.mjs",
-    "check": "node --check db.js && node --check ledger.js && node --check server.js && node --check api/index.js && node --check \"api/[...path].js\" && node --check scripts/smoke-live.mjs"
+    "check": "node --check db.js && node --check ledger.js && node --check server.js && node --check api/index.js && node --check \"api/[...path].js\" && node --check scripts/smoke-live.mjs && node --check scripts/ui-smoke.mjs"
   },
   "dependencies": {
     "pg": "^8.16.3",

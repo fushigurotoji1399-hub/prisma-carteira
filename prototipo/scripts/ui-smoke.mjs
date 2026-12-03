@@ -8,6 +8,10 @@ const candidates = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
 ].filter(Boolean);
 const executablePath = candidates.find((candidate) => fs.existsSync(candidate));
 if (!executablePath) throw new Error('Chrome/Edge nao encontrado; defina CHROME_PATH');
@@ -31,7 +35,11 @@ function validCpf() {
   return baseCpf.join('');
 }
 
-const browser = await chromium.launch({ executablePath, headless: true });
+const browser = await chromium.launch({
+  executablePath,
+  headless: true,
+  args: process.platform === 'linux' ? ['--no-sandbox'] : [],
+});
 const page = await browser.newPage({
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 1,

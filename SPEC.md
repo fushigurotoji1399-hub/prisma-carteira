@@ -244,9 +244,9 @@ Próxima camada:
 - [x] deploy de produção responde;
 - [x] health check confirma PostgreSQL em produção;
 - [x] smoke ponta a ponta passa contra produção;
-- [ ] CI executa no GitHub;
-- [ ] captura de agência tem teste ponta a ponta;
-- [ ] rejeição de saque tem teste de devolução;
+- [x] CI executa no GitHub;
+- [x] captura de agência tem teste ponta a ponta;
+- [x] rejeição de saque tem teste de devolução;
 - [ ] primeiro PSP sandbox está integrado;
 - [ ] conciliação automática está ativa;
 - [ ] rate limit e KYC mínimo estão ativos;
@@ -268,3 +268,19 @@ Próxima camada:
 3. O domínio definitivo será próprio ou permanecerá em `vercel.app` durante a homologação?
 4. A confirmação de saque será manual ou automática por PSP?
 5. Qual limite inicial por CPF e dispositivo?
+
+## 17. Evidências de homologação
+
+**Data:** 2026-12-03
+
+- URL pública responde `200` com CSP e título corretos;
+- health público responde `200`, `driver=postgres`, versão `0.3.0`;
+- smoke de API contra a URL pública cobre indicação, depósito, idempotência, rejeição,
+  confirmação e extrato;
+- smoke de interface em Chrome `390x844` cobre convite, cadastro, QR, simulação, saque,
+  confirmação e valores do extrato;
+- série SQLite: 7/7 testes verdes;
+- teste PostgreSQL: 1/1 verde;
+- CI público do GitHub verde, incluindo `npm ci`, análise estática, testes SQLite e PostgreSQL;
+- repositório público: https://github.com/fushigurotoji1399-hub/prisma-carteira
+- workflow público de interface: `.github/workflows/smoke-publico.yml`
