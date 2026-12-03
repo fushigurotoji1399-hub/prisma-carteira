@@ -1,0 +1,18 @@
+# Segredos e estado local
+**/.env*
+!**/.env.example
+**/.vercel/
+**/.data/
+
+# Dependencias, logs e cobertura
+**/node_modules/
+**/coverage/
+*.log
+*.pid
+prototipo/_*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

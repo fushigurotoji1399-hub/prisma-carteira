@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#120e14" />
+  <meta name="description" content="Carteira PIX com saldo, status e comprovante à vista." />
+  <title>PRISMA — seu PIX, sem névoa</title>
+  <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <a class="skip" href="#app">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PRISMA, início">
+      <img src="/marca.svg" width="30" height="30" alt="" />
+      <span>PRISMA</span>
+    </a>
+    <span class="topline">PIX com status à vista</span>
+  </header>
+
+  <main id="app">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Carteira PIX</p>
+      <h1 id="hero-title">Seu dinheiro,<br /><span>sem névoa.</span></h1>
+      <p class="hero-copy">Depósito, saldo e saque com cada etapa visível. Do QR ao comprovante.</p>
+      <ul class="trust-chips" aria-label="Garantias do produto">
+        <li>Status em tempo real</li>
+        <li>Saldo derivado do extrato</li>
+        <li>Saque rastreável</li>
+      </ul>
+    </section>
+
+    <section id="auth" class="card" aria-labelledby="auth-title">
+      <p id="invite" class="invite hidden" aria-live="polite"></p>
+      <h2 id="auth-title">Entrar ou criar conta</h2>
+      <p class="section-copy">Telefone e CPF identificam sua carteira. A senha protege o acesso.</p>
+
+      <div class="tabs" role="tablist" aria-label="Acesso à conta">
+        <button type="button" role="tab" aria-selected="true" data-tab="login" class="active">Entrar</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="register">Criar conta</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <label>Telefone
+          <input name="phone" id="phone" inputmode="tel" placeholder="(11) 90000-0000" autocomplete="tel" maxlength="16" required />
+        </label>
+        <label class="reg">CPF
+          <input name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="14" required />
+        </label>
+        <label class="reg">Nome
+          <input name="name" placeholder="Como podemos chamar você?" autocomplete="name" maxlength="80" required />
+        </label>
+        <label>Senha
+          <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required />
+        </label>
+        <button type="submit" class="btn primary" id="auth-submit">Continuar</button>
+      </form>
+      <p id="auth-msg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="wallet" class="hidden" aria-labelledby="wallet-title">
+      <div class="wallet-card">
+        <div class="wallet-head">
+          <div>
+            <p class="hello">Olá, <span id="user-name"></span></p>
+            <h2 id="wallet-title">Saldo livre</h2>
+          </div>
+          <span class="status-dot">Disponível</span>
+        </div>
+        <strong id="balance" class="balance">R$ 0,00</strong>
+        <p class="wallet-note">Valor disponível para saque agora.</p>
+        <div class="actions">
+          <button id="go-deposit" class="btn primary">Depositar PIX</button>
+          <button id="go-withdraw" class="btn ghost">Sacar</button>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <article class="mini-card">
+          <span class="mini-icon" aria-hidden="true">↗</span>
+          <strong>Entrada</strong>
+          <p>QR com validade e confirmação automática.</p>
+        </article>
+        <article class="mini-card">
+          <span class="mini-icon" aria-hidden="true">◎</span>
+          <strong>Saída</strong>
+          <p>Pedido em análise com status e devolução.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="deposit" class="card hidden" aria-labelledby="deposit-title">
+      <div class="section-head">
+        <button class="back" type="button" data-back="wallet" aria-label="Voltar">←</button>
+        <div>
+          <p class="eyebrow">Entrada</p>
+          <h2 id="deposit-title">Depósito PIX</h2>
+        </div>
+      </div>
+      <label>Valor
+        <span class="money-field"><span>R$</span><input id="deposit-amount" inputmode="decimal" placeholder="50,00" /></span>
+      </label>
+      <div class="presets" aria-label="Valores rápidos">
+        <button type="button" data-amount="2000">R$ 20</button>
+        <button type="button" data-amount="5000">R$ 50</button>
+        <button type="button" data-amount="10000">R$ 100</button>
+        <button type="button" data-amount="20000">R$ 200</button>
+      </div>
+      <button id="do-deposit" class="btn primary">Gerar QR PIX</button>
+
+      <div id="qr-box" class="qr-box hidden">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pedido <code id="order-id"></code></p>
+            <h3>Pague com o banco</h3>
+          </div>
+          <span id="countdown" class="countdown" aria-live="polite"></span>
+        </div>
+        <img id="qr-img" class="qr-image" alt="QR Code do PIX" />
+        <p class="section-copy">Escaneie ou copie o código. A confirmação é automática.</p>
+        <textarea id="brcode" readonly aria-label="Código PIX copia e cola"></textarea>
+        <button id="copy-brcode" class="btn ghost">Copiar código PIX</button>
+        <p id="payment-status" class="msg status-line" role="status" aria-live="polite"></p>
+        <button id="simulate-pay" class="btn quiet">Simular pagamento do PSP</button>
+      </div>
+    </section>
+
+    <section id="withdraw" class="card hidden" aria-labelledby="withdraw-title">
+      <div class="section-head">
+        <button class="back" type="button" data-back="wallet" aria-label="Voltar">←</button>
+        <div>
+          <p class="eyebrow">Saída</p>
+          <h2 id="withdraw-title">Solicitar saque</h2>
+        </div>
+      </div>
+      <label>Valor
+        <span class="money-field"><span>R$</span><input id="withdraw-amount" inputmode="decimal" placeholder="50,00" /></span>
+      </label>
+      <label>Chave PIX
+        <input id="pix-key" placeholder="CPF, e-mail, telefone ou chave aleatória" maxlength="140" />
+      </label>
+      <button id="do-withdraw" class="btn primary">Solicitar saque</button>
+      <p class="hint">O valor sai do saldo livre e fica reservado durante a análise.</p>
+
+      <div id="withdraw-box" class="withdraw-box hidden">
+        <div class="timeline" aria-label="Etapas do saque">
+          <span class="done">1</span><i></i><span class="current">2</span><i></i><span>3</span>
+        </div>
+        <strong>Saque <code id="withdraw-id"></code> em análise</strong>
+        <p class="section-copy">O saldo está reservado. A confirmação muda para pago; a rejeição devolve o valor.</p>
+        <div class="actions">
+          <button id="confirm-withdraw" class="btn primary">Confirmar pagamento</button>
+          <button id="reject-withdraw" class="btn ghost">Rejeitar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="statement" class="card hidden" aria-labelledby="statement-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Histórico</p>
+          <h2 id="statement-title">Extrato</h2>
+        </div>
+      </div>
+      <ul id="statement-list"></ul>
+      <p id="statement-empty" class="empty hidden">Nenhum lançamento ainda. Seu primeiro depósito aparece aqui.</p>
+    </section>
+  </main>
+
+  <nav class="bottom hidden" id="bottom-nav" aria-label="Navegação principal">
+    <button type="button" data-view="wallet"><span aria-hidden="true">◈</span>Carteira</button>
+    <button type="button" data-view="statement"><span aria-hidden="true">≡</span>Extrato</button>
+    <button type="button" id="logout"><span aria-hidden="true">↪</span>Sair</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

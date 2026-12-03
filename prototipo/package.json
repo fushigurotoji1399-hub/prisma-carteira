@@ -1,0 +1,26 @@
+{
+  "name": "prisma-prototipo",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Carteira PIX com ledger de dupla entrada, persistencia SQLite/PostgreSQL e teste ponta a ponta",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local server.js",
+    "start:local": "node --env-file-if-exists=.env.local local.js",
+    "test": "node --test test/ledger.test.js test/smoke.test.js",
+    "test:postgres": "node --env-file-if-exists=.env.local --test test/postgres.test.js",
+    "smoke:live": "node scripts/smoke-live.mjs",
+    "smoke:ui": "node scripts/ui-smoke.mjs",
+    "check": "node --check db.js && node --check ledger.js && node --check server.js && node --check api/index.js && node --check \"api/[...path].js\" && node --check scripts/smoke-live.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
