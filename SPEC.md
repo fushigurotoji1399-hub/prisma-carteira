@@ -284,4 +284,4 @@ Próxima camada:
 - CI público do GitHub verde, incluindo `npm ci`, análise estática, testes SQLite e PostgreSQL;
 - repositório público: https://github.com/fushigurotoji1399-hub/prisma-carteira
 - workflow público de interface: `.github/workflows/smoke-publico.yml`, execução
-  https://github.com/fushigurotoji1399-hub/prisma-carteira/actions/runs/47095099656
+  https://github.com/fushigurotoji1399-hub/prisma-carteira/actions/runs/47096007240

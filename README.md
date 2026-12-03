@@ -11,6 +11,8 @@ o dossiê de reconhecimento e o relatório defensivo.
 
 - Aplicação pública: https://prisma-carteira.vercel.app
 - Saúde da aplicação: https://prisma-carteira.vercel.app/api/health
+- Repositório público: https://github.com/fushigurotoji1399-hub/prisma-carteira
+- CI público: https://github.com/fushigurotoji1399-hub/prisma-carteira/actions
 - Especificação: [SPEC.md](SPEC.md)
 - Briefing da marca: [BRIEFING-MARCA.md](BRIEFING-MARCA.md)
 - Arquitetura de pagamentos: [ARQUITETURA-PAGAMENTOS.md](ARQUITETURA-PAGAMENTOS.md)
